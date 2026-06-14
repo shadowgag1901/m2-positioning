@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Positioning</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+
+    .container {
+      position: relative;               /* anchor for absolute children */
+      border: 2px dashed #3498db; padding: 20px;
+      margin: 15px 0; height: 120px;
+    }
+
+    .box {
+      width: 100px; height: 50px; background: #3498db;
+      color: white; text-align: center; line-height: 50px;
+      border-radius: 6px; display: inline-block;
+    }
+
+    /* 1. static — default, no positioning */
+    .static { position: static; }
+
+    /* 2. relative — offset from its NORMAL position */
+    .relative { position: relative; top: 15px; left: 30px; background: #2ecc71; }
+
+    /* 3. absolute — positioned relative to nearest positioned ancestor */
+    .absolute { position: absolute; top: 10px; right: 10px; background: #e74c3c; }
+
+    /* 4. fixed — positioned relative to VIEWPORT (stays put) */
+    .fixed {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #9b59b6; border-radius: 50px;
+      width: auto; padding: 12px 20px;
+    }
+
+    /* 5. sticky — sticks when scrolling past */
+    .sticky-header {
+      position: sticky; top: 0;
+      background: #e67e22; color: white;
+      padding: 12px; text-align: center;
+      font-weight: bold; border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>CSS Positioning</h2>
+
+  <!-- static + relative -->
+  <div class="container">
+    <div class="box static">static</div>
+    <div class="box relative">relative</div>
+    <div class="box static">static</div>
+    <p style="margin-top:25px; font-size:13px; color:#888;">↑ relative: moved 15px down, 30px right from its normal spot</p>
+  </div>
+
+  <!-- absolute -->
+  <div class="container" style="height:150px;">
+    <p style="color:#888; font-size:13px;">Container has <code>position: relative</code></p>
+    <div class="box absolute">absolute</div>
+    <p style="margin-top:70px; font-size:13px; color:#888;">↑ absolute: top 10px, right 10px of container</p>
+  </div>
+
+  <!-- sticky -->
+  <div class="sticky-header">5. sticky — I stick to top when you scroll past me!</div>
+
+  <p style="height:300px; color:#ccc;">Scroll down to see sticky in action...<br>(also see the fixed button ↓)</p>
+
+  <!-- fixed -->
+  <div class="fixed">💬 Fixed</div>
+
+</body>
+</html>
